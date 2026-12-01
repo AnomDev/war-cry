@@ -1,0 +1,672 @@
+/*
+ * Tema "tablero de madera" de War Cry. Todo son gradientes y sombras CSS (cero texturas de imagen) para que cargue
+ * al instante y no penalice en móviles. Las clases llevan el prefijo `wc-` y se usan junto a las utilidades de Tailwind.
+ */
+:root {
+  --wc-wood-1: #4a2f1b;
+  --wc-wood-2: #3a2314;
+  --wc-wood-3: #2b190d;
+  --wc-pit: #170d07;
+  --wc-pit-2: #21130b;
+  --wc-gold: #e0b44c;
+  --wc-gold-dark: #8a6420;
+  --wc-iron-1: #8f8a80;
+  --wc-iron-2: #5d5a54;
+  --wc-iron-3: #36342f;
+  --wc-leather: #6a4426;
+  --wc-ink: #f3e7cf;
+  --wc-ink-dim: #b9a784;
+  --wc-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+}
+
+body.wc-body {
+  font-family: var(--wc-serif);
+  color: var(--wc-ink);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(120, 70, 30, 0.25), transparent 60%),
+    repeating-linear-gradient(90deg, #1b110a 0 3px, #1f140c 3px 7px, #1a1009 7px 9px),
+    #1a1009;
+  background-attachment: fixed;
+}
+
+/* ---------- madera ---------- */
+.wc-wood {
+  background:
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 9px, rgba(255, 220, 160, 0.04) 9px 10px, transparent 10px 23px),
+    repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 37px),
+    linear-gradient(180deg, var(--wc-wood-1), var(--wc-wood-2) 55%, var(--wc-wood-3));
+  border: 2px solid #1a0f08;
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 210, 150, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.wc-board {
+  padding: 0.5rem;
+}
+
+/* ---------- ranuras hundidas ---------- */
+.wc-pit {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 38%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 11px),
+    linear-gradient(180deg, var(--wc-pit), var(--wc-pit-2));
+  border: 2px solid #0d0603;
+  border-radius: 0.6rem;
+  box-shadow:
+    inset 0 5px 10px rgba(0, 0, 0, 0.85),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    inset 3px 0 6px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 210, 150, 0.16);
+}
+
+.wc-lane {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.1rem 1fr;
+  min-height: 5.6rem;
+}
+
+.wc-lane-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  min-width: 0;
+}
+
+.wc-lane-empty {
+  color: rgba(185, 167, 132, 0.45);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-left: 0.4rem;
+}
+
+.wc-divider {
+  height: 0.9rem;
+  margin: 0.35rem 0;
+  border-radius: 0.45rem;
+  background: linear-gradient(180deg, #0d0603, #2c1a0e 45%, #0d0603);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 210, 150, 0.2);
+  position: relative;
+}
+
+.wc-divider::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, var(--wc-gold-dark), var(--wc-gold), var(--wc-gold-dark), transparent);
+  opacity: 0.75;
+}
+
+/* ---------- placas metálicas y de latón ---------- */
+.wc-plate {
+  background: linear-gradient(180deg, var(--wc-iron-1), var(--wc-iron-2) 50%, var(--wc-iron-3));
+  border: 2px solid #1a1814;
+  border-radius: 0.45rem;
+  color: #f4efe3;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -2px 3px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.wc-brass {
+  background: linear-gradient(180deg, #f1cf7a, var(--wc-gold) 45%, var(--wc-gold-dark));
+  border: 2px solid #4a3410;
+  border-radius: 0.45rem;
+  color: #2a1a06;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 3px rgba(80, 50, 5, 0.5), 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.wc-engraved {
+  font-family: var(--wc-serif);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #e8d3a6;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 220, 160, 0.25);
+}
+
+/* ---------- botones táctiles ---------- */
+.wc-btn {
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  font-family: var(--wc-serif);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border-radius: 0.5rem;
+  border: 2px solid #120a05;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+.wc-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  filter: brightness(0.9);
+}
+
+.wc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wc-btn:focus-visible {
+  outline: 3px solid var(--wc-gold);
+  outline-offset: 2px;
+}
+
+.wc-btn--iron {
+  background: linear-gradient(180deg, var(--wc-iron-1), var(--wc-iron-2) 55%, var(--wc-iron-3));
+  color: #f4efe3;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.5), 0 3px 0 #0e0b08, 0 5px 8px rgba(0, 0, 0, 0.5);
+}
+
+.wc-btn--leather {
+  background:
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.1) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #8b5a33, var(--wc-leather) 55%, #4a2d16);
+  color: #fbe9cc;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.5), 0 3px 0 #1d0f05, 0 5px 8px rgba(0, 0, 0, 0.5);
+}
+
+.wc-btn--blood {
+  background: linear-gradient(180deg, #b23a2a, #7e2217 55%, #4f130c);
+  color: #fff1e4;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: inset 0 1px 0 rgba(255, 190, 170, 0.4), inset 0 -3px 4px rgba(0, 0, 0, 0.5), 0 3px 0 #200704, 0 5px 8px rgba(0, 0, 0, 0.5);
+}
+
+.wc-btn--brass {
+  background: linear-gradient(180deg, #f1cf7a, var(--wc-gold) 45%, var(--wc-gold-dark));
+  color: #2a1a06;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 4px rgba(80, 50, 5, 0.5), 0 3px 0 #3d2a0b, 0 5px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- chips de estado ---------- */
+.wc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+}
+
+.wc-chip--turn {
+  background: linear-gradient(180deg, #f1cf7a, var(--wc-gold-dark));
+  color: #2a1a06;
+  animation: wc-pulse 1.6s ease-in-out infinite;
+}
+
+.wc-chip--pass {
+  background: #3a3733;
+  color: #c9c2b4;
+}
+
+.wc-chip--info {
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--wc-ink);
+  border-color: rgba(255, 210, 150, 0.2);
+}
+
+@keyframes wc-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 180, 76, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(224, 180, 76, 0);
+  }
+}
+
+/* ---------- sprites ---------- */
+.wc-sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+  user-select: none;
+}
+
+.wc-pedestal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 82%, rgba(0, 0, 0, 0.55) 0 28%, transparent 62%),
+    radial-gradient(circle at 50% 38%, #6a5636, #3b2d1a 70%, #261b0f);
+  border: 2px solid #120a05;
+  border-radius: 0.4rem;
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 210, 150, 0.18);
+}
+
+.wc-pedestal > .wc-sprite {
+  padding: 0.12rem;
+}
+
+.wc-crest {
+  display: grid;
+  place-items: center;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px double rgba(255, 235, 190, 0.7);
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 235, 190, 0.9);
+  font-weight: 800;
+  font-size: 1.6em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- cartas ---------- */
+.wc-card {
+  --civ: #6a5636;
+  --civ-dark: #2a1f12;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 8.4rem;
+  min-height: 12.6rem;
+  padding: 0.3rem;
+  text-align: left;
+  color: var(--wc-ink);
+  border-radius: 0.6rem;
+  border: 2px solid #120a05;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 30%),
+    linear-gradient(180deg, var(--civ), var(--civ-dark));
+  box-shadow:
+    inset 0 0 0 2px rgba(224, 180, 76, 0.55),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.5),
+    0 5px 9px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  scroll-snap-align: start;
+}
+
+.wc-card:focus-visible {
+  outline: 3px solid var(--wc-gold);
+  outline-offset: 2px;
+}
+
+.wc-card:not(:disabled):hover {
+  transform: translateY(-5px);
+}
+
+.wc-card:disabled {
+  cursor: default;
+  filter: grayscale(0.55) brightness(0.7);
+}
+
+.wc-card--selected {
+  transform: translateY(-9px);
+  box-shadow: inset 0 0 0 2px var(--wc-gold), inset 0 0 0 4px rgba(0, 0, 0, 0.5), 0 0 14px 3px rgba(224, 180, 76, 0.75), 0 6px 10px rgba(0, 0, 0, 0.6);
+}
+
+.wc-card--compact {
+  width: 6.2rem;
+  min-height: 8.5rem;
+  font-size: 0.7rem;
+}
+
+.wc-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.2rem;
+  padding: 0.1rem 0.15rem 0.2rem;
+}
+
+.wc-card-name {
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  text-shadow: 0 1px 0 #000;
+}
+
+.wc-cost {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #2a1a06;
+  background: radial-gradient(circle at 35% 30%, #fbe6a2, var(--wc-gold) 55%, var(--wc-gold-dark));
+  border: 2px solid #3d2a0b;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+.wc-card-art {
+  aspect-ratio: 1 / 0.82;
+}
+
+.wc-ribbon {
+  margin: 0.25rem -0.05rem 0.15rem;
+  padding: 0.05rem 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #f6ead0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.3));
+  border-top: 1px solid rgba(255, 210, 150, 0.35);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.7);
+}
+
+.wc-card-text {
+  flex: 1;
+  padding: 0.15rem 0.2rem 0.1rem;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: #f1e6cf;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+.wc-power {
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.45rem;
+  display: grid;
+  place-items: center;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.2rem;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff6e0;
+  text-shadow: 0 1px 0 #000;
+  background: radial-gradient(circle at 35% 30%, #b04a37, #7a2417 60%, #4a120a);
+  border: 2px solid #200704;
+  box-shadow: inset 0 0 0 2px rgba(224, 180, 76, 0.6), 0 3px 5px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- fichas en el campo ---------- */
+.wc-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 4.2rem;
+  padding: 0.2rem 0.2rem 0.15rem;
+  border-radius: 0.5rem;
+  border: 2px solid #120a05;
+  background: linear-gradient(180deg, #5a4426, #33260f);
+  box-shadow: inset 0 0 0 1px rgba(224, 180, 76, 0.45), 0 3px 5px rgba(0, 0, 0, 0.65);
+  animation: wc-drop 0.28s ease-out both;
+}
+
+.wc-unit--token {
+  border-style: dashed;
+  background: linear-gradient(180deg, #4a4a40, #2b2b24);
+}
+
+.wc-unit .wc-pedestal {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.wc-unit-name {
+  margin-top: 0.15rem;
+  width: 100%;
+  text-align: center;
+  font-size: 0.58rem;
+  line-height: 1.05;
+  font-weight: 700;
+  color: #f1e6cf;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.wc-unit .wc-power {
+  min-width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.9rem;
+  right: -0.4rem;
+  top: -0.4rem;
+  bottom: auto;
+}
+
+@keyframes wc-drop {
+  from {
+    transform: translateY(-14px) scale(1.12);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- huecos de asentamiento ---------- */
+.wc-bslot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.6rem;
+  padding: 0.25rem;
+  text-align: center;
+  color: var(--wc-ink);
+  font-family: var(--wc-serif);
+  border-radius: 0.5rem;
+  border: 2px dashed rgba(224, 180, 76, 0.35);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7);
+  min-width: 0;
+}
+
+.wc-bslot--filled {
+  border: 2px solid #120a05;
+  background: linear-gradient(180deg, #4a3820, #2c200f);
+  box-shadow: inset 0 0 0 1px rgba(224, 180, 76, 0.5), 0 3px 5px rgba(0, 0, 0, 0.65);
+}
+
+.wc-bslot--target {
+  cursor: pointer;
+  border: 2px solid var(--wc-gold);
+  animation: wc-glow 1.2s ease-in-out infinite;
+}
+
+.wc-bslot--target:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes wc-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7), 0 0 4px 0 rgba(224, 180, 76, 0.5);
+  }
+  50% {
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.7), 0 0 14px 3px rgba(224, 180, 76, 0.9);
+  }
+}
+
+.wc-bslot-num {
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(185, 167, 132, 0.6);
+}
+
+/* ---------- raíles laterales: mazo y descarte ---------- */
+.wc-rail {
+  display: flex;
+  flex-direction: row;
+  gap: 0.4rem;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.wc-pile {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+  padding: 0.3rem 0.2rem;
+  text-align: center;
+}
+
+.wc-pile-count {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #f1e6cf;
+  text-shadow: 0 2px 0 #000;
+}
+
+.wc-pile-label {
+  margin-top: 0.15rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wc-ink-dim);
+}
+
+.wc-stack {
+  position: relative;
+  width: 2.2rem;
+  height: 2.9rem;
+  margin-bottom: 0.2rem;
+  border-radius: 0.25rem;
+  border: 2px solid #120a05;
+  background: repeating-linear-gradient(45deg, #5a3a22 0 4px, #4a2f1b 4px 8px);
+  box-shadow: 2px 2px 0 -0px #2c1a0e, 4px 4px 0 -0px #1a0f08, inset 0 0 0 2px rgba(224, 180, 76, 0.5);
+}
+
+.wc-stack--empty {
+  opacity: 0.3;
+  box-shadow: none;
+}
+
+.wc-stack--discard {
+  background: repeating-linear-gradient(-45deg, #3a3733 0 4px, #2c2a27 4px 8px);
+}
+
+@media (min-width: 768px) {
+  .wc-rail {
+    flex-direction: column;
+    width: 5.2rem;
+  }
+}
+
+/* ---------- barra superior y pantallas ---------- */
+.wc-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.wc-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.2rem 0.9rem;
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+.wc-banner {
+  padding: 0.9rem 1rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+/* ---------- registro ---------- */
+.wc-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.wc-log li {
+  padding: 0.2rem 0.1rem;
+  border-bottom: 1px solid rgba(255, 210, 150, 0.08);
+  color: var(--wc-ink-dim);
+}
+
+.wc-log li:first-child {
+  color: #fbe9b0;
+  font-weight: 700;
+}
+
+/* ---------- mano ---------- */
+.wc-hand {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.9rem 0.6rem 0.8rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 1024px) {
+  .wc-hand {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .wc-card {
+    width: 7.4rem;
+    min-height: 11.6rem;
+  }
+
+  .wc-lane {
+    grid-template-columns: 3.3rem 1fr;
+  }
+
+  .wc-unit {
+    width: 3.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-chip--turn,
+  .wc-bslot--target,
+  .wc-unit {
+    animation: none;
+  }
+}

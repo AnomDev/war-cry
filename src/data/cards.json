@@ -1,0 +1,768 @@
+[
+  {
+    "id": "vet-guerrero-celtibero",
+    "image": "veton/VTN_hombreArmas.png",
+    "name": "Guerrero Celtíbero",
+    "civilization": "vetones",
+    "rowType": "melee",
+    "cost": 3,
+    "power": 4,
+    "ability": {
+      "type": "adjacentBonus",
+      "amount": 1
+    },
+    "description": "Infantería de espada falcata. +1 por cada unidad adyacente en su fila."
+  },
+  {
+    "id": "vet-caetrati",
+    "image": "veton/VTN_milicia.png",
+    "name": "Caetrati Vetón",
+    "civilization": "vetones",
+    "rowType": "melee",
+    "cost": 2,
+    "power": 3,
+    "ability": {
+      "type": "none"
+    },
+    "description": "Infante ligero con caetra, el escudo redondo hispano."
+  },
+  {
+    "id": "vet-jinete-lancero",
+    "name": "Jinete Lancero Vetón",
+    "civilization": "vetones",
+    "rowType": "ranged",
+    "cost": 3,
+    "power": 3,
+    "ability": {
+      "type": "onDeployWeakenRow",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Hostiga desde la espesura. Al desplegar: -1 a cada unidad a distancia enemiga."
+  },
+  {
+    "id": "vet-castro",
+    "image": "veton/VTN_castro.png",
+    "name": "Castro Vetón",
+    "civilization": "vetones",
+    "rowType": "building",
+    "cost": 4,
+    "power": 0,
+    "ability": {
+      "type": "rowAura",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Poblado amurallado en altura. Pasiva: +1 a toda tu primera línea."
+  },
+  {
+    "id": "vet-verraco",
+    "name": "Verraco de Guisando",
+    "civilization": "vetones",
+    "rowType": "building",
+    "cost": 3,
+    "power": 0,
+    "ability": {
+      "type": "onTurnSpawnUnit",
+      "row": "melee",
+      "tokenName": "Pastor Armado",
+      "tokenPower": 1
+    },
+    "description": "Santuario ganadero. Cada turno recluta un Pastor Armado (1) en primera línea."
+  },
+  {
+    "id": "vet-honderos",
+    "name": "Honderos Vetones",
+    "civilization": "vetones",
+    "rowType": "ranged",
+    "cost": 2,
+    "power": 2,
+    "ability": {
+      "type": "onDeployWeakenRow",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Piedras certeras desde la maleza. Al desplegar: -1 a cada unidad cuerpo a cuerpo enemiga."
+  },
+  {
+    "id": "vet-lusitano",
+    "name": "Guerrero Lusitano",
+    "civilization": "vetones",
+    "rowType": "melee",
+    "cost": 4,
+    "power": 5,
+    "ability": {
+      "type": "onDeployBoostRow",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Maestro de la emboscada. Al desplegar: +1 a tu segunda fila."
+  },
+  {
+    "id": "vet-atalaya",
+    "name": "Atalaya del Castro",
+    "civilization": "vetones",
+    "rowType": "building",
+    "cost": 3,
+    "power": 0,
+    "ability": {
+      "type": "rowAura",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Vigía en lo alto. Pasiva: +1 a toda tu segunda fila."
+  },
+  {
+    "id": "vet-arquero",
+    "image": "veton/VTN_arquero.png",
+    "name": "Arquero Vetón",
+    "civilization": "vetones",
+    "rowType": "ranged",
+    "cost": 2,
+    "power": 3,
+    "ability": {
+      "type": "adjacentBonus",
+      "amount": 1
+    },
+    "description": "Cazador convertido en arquero. +1 por cada unidad adyacente."
+  },
+  {
+    "id": "vet-sacerdote",
+    "image": "veton/VTN_sacerdote.png",
+    "name": "Sacerdote Vetón",
+    "civilization": "vetones",
+    "rowType": "ranged",
+    "cost": 3,
+    "power": 1,
+    "ability": {
+      "type": "onDeployBoostRow",
+      "row": "melee",
+      "amount": 2
+    },
+    "description": "Oficiante de los ritos del castro. Al desplegar: +2 a tu primera línea."
+  },
+  {
+    "id": "vetones-lluvia",
+    "name": "Lluvia",
+    "civilization": "vetones",
+    "rowType": "melee",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "rain"
+    },
+    "description": "La fuerza de cada unidad no heroica cuerpo a cuerpo de ambos bandos pasa a 1."
+  },
+  {
+    "id": "vetones-niebla",
+    "name": "Niebla",
+    "civilization": "vetones",
+    "rowType": "ranged",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "fog"
+    },
+    "description": "La fuerza de cada unidad no heroica a distancia de ambos bandos pasa a 1."
+  },
+  {
+    "id": "vetones-sitio",
+    "name": "Sitio",
+    "civilization": "vetones",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "siege"
+    },
+    "description": "Bloquea la habilidad de un edificio elegido."
+  },
+  {
+    "id": "vetones-cielo",
+    "name": "Cielo despejado",
+    "civilization": "vetones",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "clear"
+    },
+    "description": "Anula todos los efectos climáticos activos, incluidos todos los sitios."
+  },
+  {
+    "id": "rom-legionario",
+    "name": "Legionario",
+    "civilization": "romanos",
+    "rowType": "melee",
+    "cost": 3,
+    "power": 4,
+    "ability": {
+      "type": "adjacentBonus",
+      "amount": 1
+    },
+    "description": "Gladius y scutum. +1 por cada unidad adyacente: la formación es su fuerza."
+  },
+  {
+    "id": "rom-triario",
+    "name": "Triario Veterano",
+    "civilization": "romanos",
+    "rowType": "melee",
+    "cost": 4,
+    "power": 5,
+    "ability": {
+      "type": "onDeployBoostRow",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Veterano de la tercera línea. Al desplegar: +1 a tu primera línea."
+  },
+  {
+    "id": "rom-velite",
+    "name": "Vélite",
+    "civilization": "romanos",
+    "rowType": "ranged",
+    "cost": 2,
+    "power": 3,
+    "ability": {
+      "type": "none"
+    },
+    "description": "Escaramuzador con jabalinas, apoyo ligero de la legión."
+  },
+  {
+    "id": "rom-castra",
+    "name": "Castra Romana",
+    "civilization": "romanos",
+    "rowType": "building",
+    "cost": 4,
+    "power": 0,
+    "ability": {
+      "type": "onTurnSpawnUnit",
+      "row": "melee",
+      "tokenName": "Recluta de la Legión",
+      "tokenPower": 2
+    },
+    "description": "Campamento fortificado. Cada turno recluta un Recluta (2) en primera línea."
+  },
+  {
+    "id": "rom-foro",
+    "name": "Foro Cívico",
+    "civilization": "romanos",
+    "rowType": "building",
+    "cost": 3,
+    "power": 0,
+    "ability": {
+      "type": "onTurnBoostRow",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Centro de la vida pública. Cada turno: +1 a una unidad de tu segunda fila."
+  },
+  {
+    "id": "rom-centurion",
+    "name": "Centurión",
+    "civilization": "romanos",
+    "rowType": "melee",
+    "cost": 5,
+    "power": 6,
+    "ability": {
+      "type": "onDeployBoostRow",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Oficial de la centuria. Al desplegar: +1 a tu primera línea."
+  },
+  {
+    "id": "rom-arquero-sirio",
+    "name": "Arquero Sirio Auxiliar",
+    "civilization": "romanos",
+    "rowType": "ranged",
+    "cost": 3,
+    "power": 4,
+    "ability": {
+      "type": "none"
+    },
+    "description": "Tropa auxiliar con arco compuesto al servicio de la legión."
+  },
+  {
+    "id": "rom-acueducto",
+    "name": "Acueducto",
+    "civilization": "romanos",
+    "rowType": "building",
+    "cost": 3,
+    "power": 0,
+    "ability": {
+      "type": "onDeployDraw",
+      "count": 2
+    },
+    "description": "Ingeniería cívica. Al construir: robas 2 cartas."
+  },
+  {
+    "id": "romanos-lluvia",
+    "name": "Lluvia",
+    "civilization": "romanos",
+    "rowType": "melee",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "rain"
+    },
+    "description": "La fuerza de cada unidad no heroica cuerpo a cuerpo de ambos bandos pasa a 1."
+  },
+  {
+    "id": "romanos-niebla",
+    "name": "Niebla",
+    "civilization": "romanos",
+    "rowType": "ranged",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "fog"
+    },
+    "description": "La fuerza de cada unidad no heroica a distancia de ambos bandos pasa a 1."
+  },
+  {
+    "id": "romanos-sitio",
+    "name": "Sitio",
+    "civilization": "romanos",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "siege"
+    },
+    "description": "Bloquea la habilidad de un edificio elegido."
+  },
+  {
+    "id": "romanos-cielo",
+    "name": "Cielo despejado",
+    "civilization": "romanos",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "clear"
+    },
+    "description": "Anula todos los efectos climáticos activos, incluidos todos los sitios."
+  },
+  {
+    "id": "xiu-jinete-arquero",
+    "image": "xiongnu/XGN_mangudai.png",
+    "name": "Mangudai",
+    "civilization": "xiongnu",
+    "rowType": "ranged",
+    "cost": 3,
+    "power": 4,
+    "ability": {
+      "type": "onDeployWeakenRow",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Dispara al galope. Al desplegar: -1 a cada unidad cuerpo a cuerpo enemiga."
+  },
+  {
+    "id": "xiu-arquero-estepa",
+    "image": "xiongnu/XGN_arqueroEstepa.png",
+    "name": "Arquero de la Estepa",
+    "civilization": "xiongnu",
+    "rowType": "ranged",
+    "cost": 2,
+    "power": 3,
+    "ability": {
+      "type": "adjacentBonus",
+      "amount": 1
+    },
+    "description": "Arco compuesto de asta y tendón. +1 por cada unidad adyacente."
+  },
+  {
+    "id": "xiu-jinete-pesado",
+    "image": "xiongnu/XGN_catafracto.png",
+    "name": "Catafracto temprano",
+    "civilization": "xiongnu",
+    "rowType": "melee",
+    "cost": 4,
+    "power": 5,
+    "ability": {
+      "type": "none"
+    },
+    "description": "Caballería acorazada que rompe la línea enemiga."
+  },
+  {
+    "id": "xiu-yurta",
+    "image": "xiongnu/XGN_campYurta.png",
+    "name": "Yurta de Clan",
+    "civilization": "xiongnu",
+    "rowType": "building",
+    "cost": 4,
+    "power": 0,
+    "ability": {
+      "type": "onTurnBoostRow",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Refugio del clan. Cada turno: +1 a una unidad a distancia"
+  },
+  {
+    "id": "xiu-corral",
+    "image": "xiongnu/XGN_establo.png",
+    "name": "Corral de Caballos",
+    "civilization": "xiongnu",
+    "rowType": "building",
+    "cost": 3,
+    "power": 0,
+    "ability": {
+      "type": "rowAura",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Monturas siempre listas. Pasiva: +1 a toda tu segunda fila."
+  },
+  {
+    "id": "xiu-batidor",
+    "image": "xiongnu/XGN_batidor.png",
+    "name": "Batidor de la Estepa",
+    "civilization": "xiongnu",
+    "rowType": "melee",
+    "cost": 2,
+    "power": 2,
+    "ability": {
+      "type": "spy"
+    },
+    "description": "Espía: se despliega en la fila enemiga y robas hasta 2 cartas."
+  },
+  {
+    "id": "xiu-guardia-shanyu",
+    "image": "xiongnu/XGN_hombreArmas.png",
+    "name": "Guardia del Shanyu",
+    "civilization": "xiongnu",
+    "rowType": "melee",
+    "cost": 4,
+    "power": 5,
+    "ability": {
+      "type": "onDeployBoostRow",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Escolta del jefe supremo. Al desplegar: +1 a tu segunda fila."
+  },
+  {
+    "id": "xiu-milicia",
+    "image": "xiongnu/XGN_milicia.png",
+    "name": "Milicia de las yurtas",
+    "civilization": "xiongnu",
+    "rowType": "melee",
+    "cost": 1,
+    "power": 2,
+    "ability": {
+      "type": "synergy"
+    },
+    "description": "Sinergia: cada milicia contigua del mismo nombre duplica la fuerza del grupo."
+  },
+  {
+    "id": "xiu-chaman",
+    "image": "xiongnu/XGN_sacerdote.png",
+    "name": "Chamán Xiongnu",
+    "civilization": "xiongnu",
+    "rowType": "ranged",
+    "cost": 3,
+    "power": 1,
+    "ability": {
+      "type": "resurrect"
+    },
+    "description": "Resucitar: al desplegar, devuelve una unidad elegida de tu descarte al tablero."
+  },
+  {
+    "id": "xiu-refugio-cetrero",
+    "image": "xiongnu/XGN_cetreria.png",
+    "name": "Refugio cetrero",
+    "civilization": "xiongnu",
+    "rowType": "building",
+    "cost": 3,
+    "power": 0,
+    "ability": {
+      "type": "targetedAura",
+      "cardId": "xiu-jinete-arquero",
+      "amount": 2
+    },
+    "description": "Mientras esté en juego, tus Mangudais obtienen +2 de fuerza."
+  },
+  {
+    "id": "xiu-gran-khan",
+    "image": "xiongnu/XGN_granKhan.png",
+    "name": "Chányú",
+    "civilization": "xiongnu",
+    "rowType": "melee",
+    "hero": true,
+    "cost": 5,
+    "power": 10,
+    "ability": {
+      "type": "none"
+    },
+    "description": "Emperador del pueblo xiongnu."
+  },
+  {
+    "id": "xiu-gran-yurta",
+    "image": "xiongnu/XGN_yurtaKhan.png",
+    "name": "Gran Yurta del Khan",
+    "civilization": "xiongnu",
+    "rowType": "building",
+    "cost": 4,
+    "power": 0,
+    "ability": {
+      "type": "targetedAura",
+      "hero": true,
+      "amount": 3
+    },
+    "description": "Su bonificación a héroes no se aplica: los héroes son inmunes a las habilidades de otras cartas."
+  },
+  {
+    "id": "xiu-carro-llameante",
+    "image": "xiongnu/XGN_asedio1.png",
+    "name": "Carro de maleza llameante",
+    "civilization": "xiongnu",
+    "rowType": "ranged",
+    "cost": 5,
+    "power": 3,
+    "ability": {
+      "type": "onDeployDestroyBuilding"
+    },
+    "description": "Al desplegar: destruye el primer edificio enemigo de izquierda a derecha y lo envía al descarte."
+  },
+  {
+    "id": "xiongnu-lluvia",
+    "name": "Lluvia",
+    "civilization": "xiongnu",
+    "rowType": "melee",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "rain"
+    },
+    "description": "La fuerza de cada unidad no heroica cuerpo a cuerpo de ambos bandos pasa a 1."
+  },
+  {
+    "id": "xiongnu-niebla",
+    "name": "Niebla",
+    "civilization": "xiongnu",
+    "rowType": "ranged",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "fog"
+    },
+    "description": "La fuerza de cada unidad no heroica a distancia de ambos bandos pasa a 1."
+  },
+  {
+    "id": "xiongnu-sitio",
+    "name": "Sitio",
+    "civilization": "xiongnu",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "siege"
+    },
+    "description": "Bloquea la habilidad de un edificio elegido."
+  },
+  {
+    "id": "xiongnu-cielo",
+    "name": "Cielo despejado",
+    "civilization": "xiongnu",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "clear"
+    },
+    "description": "Anula todos los efectos climáticos activos, incluidos todos los sitios."
+  },
+  {
+    "id": "dac-falx",
+    "name": "Guerrero de la Falx",
+    "civilization": "dacios",
+    "rowType": "melee",
+    "cost": 4,
+    "power": 6,
+    "ability": {
+      "type": "none"
+    },
+    "description": "Maneja la temible falx, capaz de abrir cualquier escudo."
+  },
+  {
+    "id": "dac-comato",
+    "name": "Comato Dacio",
+    "civilization": "dacios",
+    "rowType": "melee",
+    "cost": 3,
+    "power": 4,
+    "ability": {
+      "type": "buildingSynergy",
+      "amount": 1
+    },
+    "description": "Noble de gorro de fieltro. +1 por cada edificio propio en tu tercera fila."
+  },
+  {
+    "id": "dac-arquero-montana",
+    "name": "Arquero de Montaña",
+    "civilization": "dacios",
+    "rowType": "ranged",
+    "cost": 2,
+    "power": 3,
+    "ability": {
+      "type": "onDeployBoostRow",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Cubre el avance desde las laderas. Al desplegar: +1 a tu primera línea."
+  },
+  {
+    "id": "dac-fortaleza",
+    "name": "Fortaleza Dacia",
+    "civilization": "dacios",
+    "rowType": "building",
+    "cost": 5,
+    "power": 0,
+    "ability": {
+      "type": "rowAura",
+      "row": "melee",
+      "amount": 2
+    },
+    "description": "Ciudadela de muros de piedra. Pasiva: +2 a toda tu primera línea."
+  },
+  {
+    "id": "dac-santuario",
+    "name": "Santuario de Sarmizegetusa",
+    "civilization": "dacios",
+    "rowType": "building",
+    "cost": 4,
+    "power": 0,
+    "ability": {
+      "type": "onTurnBoostRow",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Centro ritual y político. Cada turno: +1 a una unidad de tu primera línea."
+  },
+  {
+    "id": "dac-honderos",
+    "name": "Honderos Dacios",
+    "civilization": "dacios",
+    "rowType": "ranged",
+    "cost": 2,
+    "power": 3,
+    "ability": {
+      "type": "onDeployWeakenRow",
+      "row": "ranged",
+      "amount": 1
+    },
+    "description": "Acosan a los tiradores rivales. Al desplegar: -1 a cada unidad a distancia enemiga."
+  },
+  {
+    "id": "dac-decebalo",
+    "name": "Decébalo",
+    "civilization": "dacios",
+    "rowType": "melee",
+    "cost": 5,
+    "power": 7,
+    "ability": {
+      "type": "onDeployBoostRow",
+      "row": "melee",
+      "amount": 1
+    },
+    "description": "Rey de los dacios. Al desplegar: +1 a tu primera línea."
+  },
+  {
+    "id": "dac-murus",
+    "name": "Muro Dácico",
+    "civilization": "dacios",
+    "rowType": "building",
+    "cost": 4,
+    "power": 0,
+    "ability": {
+      "type": "onTurnSpawnUnit",
+      "row": "melee",
+      "tokenName": "Defensor Dacio",
+      "tokenPower": 2
+    },
+    "description": "Murus Dacicus de piedra y madera. Cada turno recluta un Defensor (2) en primera línea."
+  },
+  {
+    "id": "dacios-lluvia",
+    "name": "Lluvia",
+    "civilization": "dacios",
+    "rowType": "melee",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "rain"
+    },
+    "description": "La fuerza de cada unidad no heroica cuerpo a cuerpo de ambos bandos pasa a 1."
+  },
+  {
+    "id": "dacios-niebla",
+    "name": "Niebla",
+    "civilization": "dacios",
+    "rowType": "ranged",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "fog"
+    },
+    "description": "La fuerza de cada unidad no heroica a distancia de ambos bandos pasa a 1."
+  },
+  {
+    "id": "dacios-sitio",
+    "name": "Sitio",
+    "civilization": "dacios",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "siege"
+    },
+    "description": "Bloquea la habilidad de un edificio elegido."
+  },
+  {
+    "id": "dacios-cielo",
+    "name": "Cielo despejado",
+    "civilization": "dacios",
+    "rowType": "building",
+    "kind": "weather",
+    "cost": 0,
+    "power": 0,
+    "ability": {
+      "type": "weather",
+      "effect": "clear"
+    },
+    "description": "Anula todos los efectos climáticos activos, incluidos todos los sitios."
+  }
+]

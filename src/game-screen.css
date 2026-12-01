@@ -1,0 +1,115 @@
+.wc-game-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) calc(50px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+  overflow: hidden;
+  background: #20130b;
+}
+
+.wc-game-topbar { flex: none; flex-wrap: nowrap; min-height: 42px; padding: 2px 8px; }
+.wc-game-topbar h1 { font-size: clamp(.75rem, 2vw, 1.2rem); letter-spacing: .06em; }
+.wc-game-topbar .wc-score { font-size: 1.1rem; padding: 0 8px; }
+.wc-game-topbar .wc-btn, .wc-game-controls .wc-btn { min-height: 36px; padding: 4px 9px; font-size: .7rem; }
+.wc-game-board-layout { flex: 1 1 0; min-height: 0; display: flex; gap: 4px; }
+.wc-game-board { position: relative; overflow: hidden; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 4px; }
+.wc-game-board .wc-board-side { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: auto repeat(3, minmax(0, 1fr)); gap: 3px; }
+.wc-game-board .wc-board-side > header { min-height: 26px; padding: 2px 6px; gap: 3px; flex-wrap: nowrap; }
+.wc-game-board .wc-board-side > header > span { flex-wrap: nowrap; gap: 3px; }
+.wc-game-board .wc-engraved { font-size: .7rem; letter-spacing: .03em; white-space: nowrap; }
+.wc-game-board .wc-chip { font-size: .58rem; padding: 0 4px; white-space: nowrap; }
+.wc-game-board .wc-brass { font-size: .85rem; line-height: 1; }
+.wc-game-board .wc-lane { min-height: 0; grid-template-columns: 3.4rem minmax(0, 1fr); }
+.wc-game-board .wc-lane-body { min-height: 0; padding: 2px 5px; flex-wrap: nowrap; gap: 5px; overflow-x: auto; overflow-y: hidden; }
+.wc-game-board .wc-unit { flex: 0 0 auto; width: clamp(2rem, 7vh, 3.7rem); max-height: 100%; padding: 1px; }
+.wc-game-board .wc-unit .wc-pedestal { max-height: calc(100% - 12px); }
+.wc-game-board .wc-unit-name { font-size: .5rem; white-space: nowrap; overflow: hidden; display: block; text-overflow: ellipsis; }
+.wc-game-board .wc-unit .wc-power { min-width: 1.25rem; height: 1.25rem; font-size: .7rem; right: -.25rem; top: -.2rem; }
+.wc-game-board .wc-divider { flex: none; height: 5px; margin: 2px 0; }
+.wc-game-board .wc-lane > .grid { min-height: 0; padding: 3px; gap: 4px; }
+.wc-game-board .wc-bslot { min-height: 0; overflow: hidden; padding: 1px; }
+.wc-game-board .wc-bslot .wc-pedestal { width: min(3rem, 5vh); max-height: 50%; margin: 0; }
+.wc-game-board .wc-bslot > span:last-child { display: none; }
+.wc-game-board .wc-bslot > .wc-siege-label { display: block; }
+.wc-game-rail { flex: 0 0 3.6rem; display: flex; align-items: center; }
+.wc-game-rail .wc-rail { width: 100%; flex-direction: column; }
+.wc-game-rail .wc-pile { min-height: 0; padding: 5px 2px; }
+.wc-game-rail .wc-stack { width: 1.5rem; height: 1.8rem; }
+.wc-game-rail .wc-pile-count { font-size: 1rem; }
+.wc-game-controls { flex: none; display: flex; align-items: center; gap: 6px; padding: 3px 6px; }
+.wc-game-status { flex: 1; min-width: 0; font-size: .75rem; line-height: 1.15; }
+.wc-last-action { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #d7c39c; font-size: .65rem; }
+.wc-log-popover { position: fixed; right: 5px; bottom: 96px; z-index: 20; width: min(320px, 90vw); max-height: 45vh; overflow: auto; }
+.wc-hand-drawer { position: fixed; z-index: 30; left: 50%; bottom: env(safe-area-inset-bottom); transform: translateX(-50%); width: min(100%, 900px); padding: 3px; }
+.wc-hand-toolbar { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.wc-hand-toggle { min-height: 39px; padding: 4px 14px; }
+.wc-hand-arrow { min-width: 40px; min-height: 39px; font-size: 1.5rem; line-height: 1; color: #fbe9cc; }
+.wc-hand-drawer .wc-hand { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; max-height: min(50dvh, 300px); padding: 8px; }
+.wc-hand-drawer .wc-hand[hidden] { display: none; }
+.wc-card--draggable { touch-action: none; cursor: grab; user-select: none; }
+.wc-card--draggable:active { cursor: grabbing; }
+.wc-hand-drawer--dragging { pointer-events: none; opacity: .24; }
+.wc-drag-ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -75%) scale(.72) rotate(-4deg); filter: drop-shadow(0 8px 6px #0009); }
+.wc-lane--target { outline: 2px solid #e0b44c; box-shadow: inset 0 0 16px #e0b44c80; }
+.wc-lane-action { flex: none; min-height: 38px; padding: 3px 8px; border: 1px solid #e0b44c; border-radius: 5px; background: #49320d; color: #fff1c7; font-size: .7rem; }
+.wc-result { position: fixed; z-index: 25; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; padding: 12px; }
+.wc-confirm-overlay { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 12px; background: #0009; }
+.wc-confirm { width: min(100%, 360px); padding: 16px; text-align: center; }
+.wc-confirm p { margin: 8px 0 12px; }
+.wc-confirm > div { display: flex; justify-content: center; gap: 8px; }
+.wc-rules { width: min(94vw, 620px); max-height: 90dvh; overflow-y: auto; padding: 18px; }
+.wc-rules h2 { font-size: 1.3rem; font-weight: 800; color: #f1cf7a; }
+.wc-rules p { margin: .65rem 0; font-size: .95rem; line-height: 1.35; }
+.wc-rules .wc-btn { margin-top: .5rem; }
+.wc-mulligan { width: min(96vw, 1000px); max-height: 92dvh; padding: 1rem; overflow: auto; text-align: center; }
+.wc-mulligan h2 { font-size: 1.25rem; font-weight: bold; }
+.wc-mulligan-cards { display: flex; gap: .65rem; overflow-x: auto; padding: 1rem; margin: .5rem 0; }
+.wc-choice-list { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.wc-clear-sky { position: absolute; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, #fff0a070, transparent 65%); animation: wc-sky-glow 2.6s ease-out both; }
+.wc-clear-sky-sun { position: absolute; left: 50%; top: 54%; width: clamp(70px, 18vmin, 160px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffde2 0 18%, #ffe179 45%, #eaaa37 72%, #bd6a1c 100%); box-shadow: 0 0 30px 16px #ffd263b8, 0 0 80px 35px #ffbf4b66; animation: wc-sunrise 2.6s ease-out both; }
+.wc-clear-sky-label { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); border-radius: .5rem; padding: .35rem .75rem; color: #fff6cc; background: #45300cdd; font: bold clamp(.75rem, 2vw, 1rem) system-ui; white-space: nowrap; animation: wc-sky-caption 2.6s ease-out both; }
+@keyframes wc-sunrise { 0% { opacity: 0; transform: translate(-50%, 60%) scale(.65); } 32% { opacity: 1; transform: translate(-50%, -30%) scale(1); } 72% { opacity: 1; transform: translate(-50%, -55%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1.1); } }
+@keyframes wc-sky-glow { 0%, 100% { opacity: 0; } 30%, 75% { opacity: 1; } }
+@keyframes wc-sky-caption { 0%, 100% { opacity: 0; } 20%, 80% { opacity: 1; } }
+.wc-weather-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; }
+.wc-weather-rain .wc-weather-overlay { background: repeating-linear-gradient(112deg, transparent 0 12px, #c6e9ff80 13px 15px, transparent 16px 24px), linear-gradient(#25547b66, #1b33445c); background-size: 48px 48px, auto; animation: wc-rain-fall .5s linear infinite; }
+.wc-weather-fog .wc-weather-overlay { background: linear-gradient(90deg, #d5e6ed22, #d5e6eda6, #d5e6ed22); background-size: 200% 100%; animation: wc-fog-drift 3s ease-in-out infinite alternate; }
+.wc-weather-label { position: absolute; right: .35rem; top: .15rem; z-index: 3; padding: .1rem .35rem; border-radius: .3rem; background: #102534e8; color: #fff; font: bold .65rem system-ui; pointer-events: none; }
+.wc-weather-rain .wc-unit:not(.wc-unit--hero) .wc-power, .wc-weather-fog .wc-unit:not(.wc-unit--hero) .wc-power { animation: wc-weather-impact .8s ease-out; }
+.wc-weather-siege { outline: 2px solid #ec7a42; background: linear-gradient(#56281a, #24130e); animation: wc-siege-impact .8s ease-out !important; }
+.wc-siege-label { position: relative; z-index: 3; color: #ffe3c5; background: #6f1f0deb; font: bold .55rem system-ui; padding: .1rem; }
+@keyframes wc-rain-fall { to { background-position: -24px 48px, 0 0; } }
+@keyframes wc-fog-drift { to { background-position: 100% 0; } }
+@keyframes wc-weather-impact { 0% { transform: scale(1.5); filter: brightness(2); } 100% { transform: scale(1); } }
+@keyframes wc-siege-impact { 0% { filter: brightness(2); } 100% { filter: none; } }
+.wc-game-board .wc-bslot--filled:not(.wc-weather-siege) { animation: wc-building-drop .35s ease-out; }
+@keyframes wc-building-drop { from { opacity: .4; transform: translateY(-12px) scale(1.08); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+  .wc-game-rail { flex-basis: 2.4rem; }
+  .wc-game-rail .wc-stack { display: none; }
+  .wc-game-rail .wc-pile-label { font-size: .47rem; letter-spacing: 0; }
+  .wc-game-board .wc-lane { grid-template-columns: 2.7rem minmax(0, 1fr); }
+  .wc-game-board .wc-board-side > header { font-size: .6rem; }
+  .wc-game-board .wc-board-side > header .wc-chip { font-size: .5rem; }
+  .wc-game-status { font-size: .65rem; }
+}
+@media (max-height: 500px) {
+  .wc-game-screen { gap: 2px; padding-bottom: 44px; }
+  .wc-game-topbar { min-height: 32px; }
+  .wc-game-topbar .wc-btn, .wc-game-controls .wc-btn { min-height: 30px; }
+  .wc-game-board .wc-board-side > header { min-height: 21px; }
+  .wc-game-board .wc-unit { width: clamp(1.8rem, 6vh, 2.6rem); }
+  .wc-game-board .wc-bslot .wc-pedestal, .wc-game-board .wc-unit-name { display: none; }
+  .wc-hand-drawer .wc-card { width: 6rem; min-height: 0; }
+  .wc-hand-drawer .wc-card-art { max-height: 14vh; }
+  .wc-hand-drawer .wc-card-text { font-size: .6rem; }
+  .wc-hand-toggle { min-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wc-game-board .wc-bslot--filled, .wc-weather-rain .wc-weather-overlay, .wc-weather-fog .wc-weather-overlay, .wc-weather-rain .wc-power, .wc-weather-fog .wc-power, .wc-weather-siege { animation: none !important; }
+  .wc-clear-sky, .wc-clear-sky-sun, .wc-clear-sky-label { animation: none; }
+  .wc-clear-sky-sun { transform: translate(-50%, -50%); }
+  .wc-hand-drawer .wc-hand { scroll-behavior: auto; }
+}
